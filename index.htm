@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title> Kvadratik tenlik</title>
+    <style>input{width: 40px;}</style>
+</head>
+<body>
+    <input type="number" id="a" /> x <sup>2</sup> + 
+    <input type="number" id="b" /> x +
+    <input type="number" id="c" />
+    <button onclick="hesabla()">=</button> 0
+    <h4 id="kokler"></h4>
+    <script>
+      function hesabla() {
+
+        let a = document.getElementById('a');
+        let b = document.getElementById('b');
+        let c = document.getElementById('c');
+
+        let kokler = document.getElementById('kokler')
+
+        let d = b.value ** 2 - 4 * a.value * c.value
+
+        let x1 = ((-b.value - Math.sqrt(d)) / 2) * a.value
+        let x2 = ((-b.value + Math.sqrt(d)) / 2) * a.value
+
+        if (d > 0) {
+          kokler.innerHTML = `x1= ${x1}  <br/> x2= ${x2}`
+        } 
+        else if (d == 0) {
+          kokler.innerHTML = `x= ${x1}`
+        } 
+        else {
+          kokler.innerHTML = `Koku yoxdur`
+        }
+      }
+    </script>
+</body>
+</html>
